@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажёр: углы при параллельных прямых и секущей</title>
+<style>
+:root{--ink:#1f2d24;--muted:#66705f;--brand:#186447;--brand2:#186447;--bg:#f1f5ea}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eef4e4 0,#f7faf2 260px,#f7faf2);margin:0;padding:18px;color:var(--ink)}
+.wrap{max-width:920px;margin:auto}
+h1{font-size:24px;margin:0 0 14px;padding:18px 22px;border-radius:18px;color:#fff;background:var(--brand);box-shadow:0 10px 24px #18644740;letter-spacing:.2px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px #1f2d2414}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.tabs button[id]{width:auto;margin:0;font-weight:600;text-align:center;line-height:1.25;display:flex;align-items:center;justify-content:center;min-height:52px}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tabs button,.opt button,.ctl button{font-size:15px;padding:11px 16px;margin:4px;border:0;border-radius:12px;background:#e8f0da;color:var(--ink);cursor:pointer;transition:.15s}
+.tabs button.on{background:var(--brand);color:#fff;box-shadow:0 6px 14px #18644740}
+.opt button:hover,.ctl button:hover,.tabs button:hover{transform:translateY(-1px);box-shadow:0 4px 10px #1f2d2420}
+.ctl button{background:var(--brand);color:#fff}
+.q{font-size:18px;margin:8px 0;line-height:1.45}
+#fb{min-height:44px;font-size:16px;margin-top:10px}
+.ok{color:#186447;font-weight:700}.bad{color:#b23a55;font-weight:700}
+.score{font-weight:700;color:var(--muted);margin-top:8px}
+svg{width:100%;height:auto;background:linear-gradient(#fff,#f9fbf5);border:1px solid #dfe8d0;border-radius:14px;touch-action:manipulation}
+.arc{cursor:pointer}
+.lead{font-size:16px;line-height:1.55;margin:0 0 14px}
+.zones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.zone{flex:1 1 240px;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.zone b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.zin{background:#dcebf0;color:#015B76}.zout{background:#f6e6e1;color:#7a3a47}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tc{border-radius:16px;padding:14px 16px;background:#fff;border:1px solid #dfe8d0;border-left:6px solid var(--c);box-shadow:0 3px 10px #1f2d240d}
+.tc h3{margin:0 0 6px;font-size:17px}
+.tc p{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:var(--c);color:var(--tx,#fff);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:600}
+.rule{display:inline-block;border-radius:10px;padding:5px 11px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--rt,var(--c))}
+.slider{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:14px;font-size:15px}
+.slider input{flex:1;accent-color:var(--brand)}
+.step{background:#f2f6ec;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.5}
+.eqn{font-size:17px;font-weight:700;color:#186447}
+.ex{border-radius:16px;border:1px solid #dfe8d0;padding:14px 16px;margin-bottom:14px;border-left:6px solid var(--c)}
+.ex h3{margin:0 0 8px}
+.ex .ctl button{background:#e8f0da;color:#1f2d24}
+.ans input{font-size:18px;padding:9px 12px;border:2px solid #cfdcb8;border-radius:12px;width:120px;margin-right:8px}
+.ans button{font-size:15px;padding:11px 16px;border:0;border-radius:12px;background:#186447;color:#fff;cursor:pointer}
+.lvl{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#186447;border-radius:999px;padding:3px 10px;margin-right:6px}
+.tabs button:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.ctl button.next{background:linear-gradient(135deg,#CA6378,#b24f66);color:#fff;font-weight:700;padding:12px 22px;box-shadow:0 6px 16px #CA637855;animation:pulse 2s ease-in-out infinite}
+.ctl button.next:hover{box-shadow:0 8px 20px #CA637880}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.opt3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.opt3 button{margin:0!important;width:100%;min-height:52px}
+.opt3 button:first-child{grid-row:span 2}
+@media(max-width:560px){.opt3{grid-template-columns:1fr}.opt3 button:first-child{grid-row:auto}}
+</style></head><body><div class="wrap">
+<h1>Углы при двух параллельных прямых и секущей</h1>
+<div class="card tabs">
+<button id="t0" class="on" onclick="mode(0)">1. Теория</button>
+<button id="t1" onclick="mode(1)">2. Вспомнить название</button>
+<button id="t2" onclick="mode(2)">3. Найти пару</button>
+<button id="t3" onclick="mode(3)">4. Найти величину угла</button>
+<button id="t4" onclick="mode(4)">5. Пример решения</button>
+<button id="t5" onclick="mode(5)">6. Задачи с уравнениями</button>
+</div>
+<div class="card"><svg id="svg" viewBox="0 0 600 340"></svg></div>
+<div class="card" id="panel"></div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById('svg'),panel=document.getElementById('panel');
+// Углы 1..8: сверху a(1..4) у верхней прямой, 5..8 у нижней
+// 1 верх-лево(над a, слева от секущей) ,2 верх-право, 3 низ-право(под a), 4 низ-лево ; 5..8 аналогично на b
+let ang=60, flip=false;
+const A={x:0,y:110},B={x:0,y:230};
+// позиции: n -> [верх/низ прямой, лево/право секущей]
+const pos={1:['u','L'],2:['u','R'],3:['d','R'],4:['d','L'],5:['u','L'],6:['u','R'],7:['d','R'],8:['d','L']};
+function line(x1,y1,x2,y2,c,w){const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke',c);l.setAttribute('stroke-width',w);svg.appendChild(l);return l}
+function txt(x,y,s,c,sz){const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('fill',c||'#1f2d24');t.setAttribute('font-size',sz||18);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');t.setAttribute('pointer-events','none');t.textContent=s;svg.appendChild(t)}
+let lab=null,sel=[],hl=[],clickable=false,onPick=null,values=null;
+function geom(){
+ const t=ang*Math.PI/180, dx=Math.cos(t), dy=-Math.sin(t); // направление секущей вверх-вправо (угол ang с прямой)
+ const cx=300; const P1={x:cx-(A.y-170)/dy*dx*-1,y:A.y};
+ // точка на a: x = cx + (A.y-170)*dx/dy... секущая проходит через (300,170)
+ const k1=(A.y-170)/dy, k2=(B.y-170)/dy;
+ return {P:{x:300+k1*dx,y:A.y},Q:{x:300+k2*dx,y:B.y},dx,dy,t}
+}
+function sector(c,a0,a1,r,fill,n){ // углы в градусах стандартно (против ч.с., y вверх)
+ const p=a=>[c.x+r*Math.cos(a*Math.PI/180),c.y-r*Math.sin(a*Math.PI/180)];
+ const [x0,y0]=p(a0),[x1,y1]=p(a1);
+ const e=document.createElementNS(NS,'path');
+ e.setAttribute('d',`M${c.x},${c.y} L${x0},${y0} A${r},${r} 0 ${(a1-a0)>180?1:0} 0 ${x1},${y1} Z`);
+ e.setAttribute('fill',fill);e.setAttribute('fill-opacity','0.35');e.setAttribute('stroke',fill);e.setAttribute('class','arc');
+ e.onclick=()=>{if(clickable&&onPick)onPick(n)};
+ svg.appendChild(e);
+ const m=(a0+a1)/2,rr=r*(lab?0.7:0.62);
+ return {x:c.x+rr*Math.cos(m*Math.PI/180),y:c.y-rr*Math.sin(m*Math.PI/180)};
+}
+const COL={1:'#999',2:'#999',3:'#999',4:'#999',5:'#999',6:'#999',7:'#999',8:'#999'};
+function draw(colors,showVal){
+ svg.innerHTML='';colors=colors||{};
+ const g=geom();
+ line(20,A.y,580,A.y,'#1f2d24',2.5);line(20,B.y,580,B.y,'#1f2d24',2.5);
+ const kT=(25-170)/g.dy,kB=(315-170)/g.dy;
+ const ex=k=>300+k*g.dx;
+ const kMax=Math.min(kT,Math.abs(g.dx)>1e-6?(g.dx>0?(585-300)/g.dx:(15-300)/g.dx):1e9);
+ const kMin=Math.max(kB,Math.abs(g.dx)>1e-6?(g.dx>0?(15-300)/g.dx:(585-300)/g.dx):-1e9);
+ line(ex(kMax),170+kMax*g.dy,ex(kMin),170+kMin*g.dy,'#186447',2.5);
+ const kc=kMax*0.9;
+ txt(570,A.y-12,'a','#1f2d24',20);txt(570,B.y-12,'b','#1f2d24',20);txt(ex(kc)+14,170+kc*g.dy-4,'c','#186447',20);
+ const t=ang;
+ // секущая направлена под углом t. Сектора вокруг точки: 
+ // верх-право (между секущей вверх и прямой вправо): 0..t ; верх-лево: t..180 ; низ-лево: 180..180+t ; низ-право: 180+t..360
+ const R=lab?58:44;
+ const defs=(C)=>({u:{R:[0,t],L:[t,180]},d:{L:[180,180+t],R:[180+t,360]}});
+ const d=defs();
+ [[1,g.P],[5,g.Q]].forEach(([base,C])=>{
+  // 1: верх-лево, 2: верх-право, 3: низ-право, 4: низ-лево
+  const map={0:'L',1:'R',2:'R',3:'L'};
+  [['u','L'],['u','R'],['d','R'],['d','L']].forEach((pp,i)=>{
+   const n=base+i;const [a0,a1]=d[pp[0]][pp[1]];
+   const mid=sector(C,a0,a1,R,colors[n]||'#9aa58f',n);
+   txt(mid.x,mid.y,lab&&lab[n]?lab[n]:(showVal&&values?values[n]+'°':n),'#111',lab&&lab[n]?12:15);
+  });
+ });
+}
+// отображение названий
+const val=n=>{ // величины
+ const small=ang; const big=180-ang;
+ // 2,4,6,8: верх-право t (острый)? верх-право = t -> n=2,6 ; низ-лево = t -> 4,8
+ return [2,4,6,8].includes(n)?ang:180-ang;
+};
+function setVals(){values={};for(let i=1;i<=8;i++)values[i]=val(i)}
+// классификация пары
+// a: прямая верхняя (1-4), b: нижняя (5-8). внутренние: между прямыми: 3,4 (под a) и 5,6 (над b). внешние: 1,2 и 7,8
+const inner=n=>[3,4,5,6].includes(n);
+const side=n=>(n==1||n==4||n==5||n==8)?'L':'R';
+const line_=n=>n<=4?'a':'b';
+function kind(m,n){
+ if(line_(m)==line_(n))return null;
+ const bothIn=inner(m)&&inner(n),bothOut=!inner(m)&&!inner(n);
+ if(!bothIn&&!bothOut)return 'cor'; // соответственные: один внутр., один внеш., одна сторона
+ const same=side(m)==side(n);
+ if(bothIn)return same?'oneIn':'crossIn';
+ return same?'oneOut':'crossOut';
+}
+function kindFix(m,n){const k=kind(m,n);if(k=='cor'){return side(m)==side(n)?'cor':null}return k}
+const NAMES={cor:'соответственные',oneIn:'односторонние внутренние',oneOut:'односторонние внешние',crossIn:'накрест лежащие внутренние',crossOut:'накрест лежащие внешние'};
+const KEYS=Object.keys(NAMES);
+let score=0,total=0,cur=null,done=false;
+function stat(){updateTabs();
+ const pc=total?Math.round(score/total*100):0,m=LIM[curMode],pw=Math.round(score/m*100);
+ let sum=0,all=0;SECS.forEach(([n,i])=>{sum+=(i==curMode?score:S[i].s);all+=LIM[i]});const pa=Math.round(sum/all*100);
+ const bar=(p,c)=>`<div style="height:8px;background:#dfe8d0;border-radius:6px;overflow:hidden;margin:4px 0 8px"><div style="height:100%;width:${p}%;background:${c}"></div></div>`;
+ return `<div class="score">Решено: ${total} из ${m} · верно: ${score} (${pc}%)<br>Верно в разделе: ${score} из ${m}${bar(pw,'#186447')}Верно всего: ${sum} из ${all}${bar(pa,'#015B76')}</div>`}
+function fb(ok,msg){document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'bad'}">${ok?'✔ Верно! ':'✘ '}</span>${msg}`}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function newAng(){ang=rnd([35,40,45,50,55,60,65,70,110,115,120,125,130,135,140]);done=false;}
+const decks={};
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(per){const d=[];KEYS.forEach(k=>{const o=[];for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)if(x!=y&&kindFix(x,y)==k)o.push([x,y,k]);shuf(o).slice(0,per).forEach(t=>d.push(t))});return shuf(d)}
+function nextTask(i){if(!decks[i]||total==0)decks[i]=buildDeck(LIM[i]/5);return decks[i][total]}
+function pairsOf(k){const r=[];for(let m=1;m<=4;m++)for(let n=5;n<=8;n++)if(kindFix(m,n)==k)r.push([m,n]);return r}
+const LIM=[0,10,10,5,Infinity,5];const S=[0,1,2,3,4,5].map(()=>({s:0,t:0}));let curMode=0,started=false;
+const SECS=[['2. Вспомнить название',1],['3. Найти пару',2],['4. Найти величину угла',3],['6. Задачи с уравнениями',5]];
+function restartAll(){for(let j=0;j<6;j++)S[j]={s:0,t:0};score=0;total=0;mode(0)}
+function final5(){
+ const sc=i=>i==curMode?score:S[i].s;let sum=0,all=0;
+ const rows=SECS.map(([n,i])=>{const r=sc(i),m=LIM[i];sum+=r;all+=m;const p=Math.round(r/m*100);
+  return `<div class="step"><div style="display:flex;justify-content:space-between;gap:10px"><b>${n}</b><span><b>${r} из ${m}</b> · ${p}%</span></div><div style="height:10px;background:#dfe8d0;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${p}%;background:#186447"></div></div></div>`}).join('');
+ const P=Math.round(sum/all*100);
+ const g=P>=90?'Отличный результат!':P>=70?'Хороший результат!':P>=50?'Неплохо, но тему стоит повторить.':'Нужно повторить теорию и попробовать ещё раз.';
+ panel.innerHTML=`<div class="q"><b>Итоги тренажёра</b></div>${rows}<div class="zone zin" style="margin-top:12px"><b>Общий результат</b><span style="font-size:22px;font-weight:700">${sum} из ${all} (${P}%)</span><br>${g}</div><div class="ctl"><button onclick="restart()">Пройти раздел 6 заново</button><button onclick="restartAll()">Начать всё заново</button><button onclick="mode(0)">К теории</button></div>`}
+function finish(){clickable=false;onPick=null;draw({},false);if(curMode==5){final5();return}const p=Math.round(score/LIM[curMode]*100);
+ const g=p>=90?'Отлично!':p>=70?'Хорошо!':p>=50?'Неплохо, но стоит повторить теорию.':'Нужно повторить теорию и попробовать ещё раз.';
+ panel.innerHTML=`<div class="q">Задания закончились. Верно: <b>${score} из ${LIM[curMode]}</b> (${p}%). ${g}</div>${curMode<5?'<p>Следующий раздел открыт.</p>':''}<div class="ctl">${curMode<5?`<button class="next" onclick="mode(${curMode+1})">Следующий раздел →</button>`:''}<button onclick="restart()">Пройти заново</button><button onclick="mode(0)">К теории</button></div>`}
+function restart(){score=0;total=0;S[curMode]={s:0,t:0};mode(curMode)}
+function nextQ(f){if(total>=LIM[curMode]){finish();return}if(started&&!done)return;f()}
+function q5(){nextQ(q5_)}function q1(){nextQ(q1_)}function q2(){nextQ(q2_)}function q3(){nextQ(q3_)}
+const tot=i=>i==curMode?total:S[i].t;
+const doneSec=i=>(i==0||i==4)?true:tot(i)>=LIM[i];
+function reach(){let r=0;while(r<5&&doneSec(r))r++;return r}
+function updateTabs(){const r=reach();for(let j=0;j<6;j++){const b=document.getElementById('t'+j);b.disabled=j>r;b.title=j>r?'Сначала выполните все задания предыдущего раздела':''}}
+function mode(i){
+ if(i>reach())return;
+ S[curMode]={s:score,t:total};curMode=i;score=S[i].s;total=S[i].t;started=false;done=false;updateTabs();
+ if(i>0&&total>=LIM[i]){for(let j=0;j<6;j++)document.getElementById('t'+j).className=j==i?'on':'';finish();return}
+ mode_(i);started=i>0}
+function mode_(i){
+ for(let j=0;j<6;j++)document.getElementById('t'+j).className=j==i?'on':'';
+ clickable=false;onPick=null;setVals();
+ if(i==0)theory();else if(i==1)q1_();else if(i==2)q2_();else if(i==3)q3_();else if(i==4)worked(1);else q5_();
+}
+function theory(){
+ draw({},false);
+ const T=[
+ ['Соответственные','#739842','Лежат по одну сторону от секущей: один внутри, другой снаружи, на «одинаковых местах».',['1 и 5','2 и 6','3 и 7','4 и 8'],'равны'],
+ ['Накрест лежащие внутренние','#015B76','Лежат внутри, по разные стороны от секущей.',['3 и 5','4 и 6'],'равны'],
+ ['Накрест лежащие внешние','#186447','Лежат снаружи, по разные стороны от секущей.',['1 и 7','2 и 8'],'равны'],
+ ['Односторонние внутренние','#CA6378','Лежат внутри, по одну сторону от секущей.',['3 и 6','4 и 5'],'сумма 180°'],
+ ['Односторонние внешние','#DEBAB1','Лежат снаружи, по одну сторону от секущей.',['1 и 8','2 и 7'],'сумма 180°']];
+ panel.innerHTML=`<p class="lead">Прямые <b>a</b> и <b>b</b> параллельны, <b>c</b> — секущая. Всего получается 8 углов.</p>
+ <div class="zones"><div class="zone zin"><b>Внутренние углы</b>3, 4, 5, 6 — лежат между прямыми a и b.</div><div class="zone zout"><b>Внешние углы</b>1, 2, 7, 8 — лежат снаружи.</div></div>
+ <div class="grid">${T.map(t=>`<div class="tc" style="--c:${t[1]};--tx:${t[1]=='#DEBAB1'?'#4a2c27':'#fff'};--rt:${t[1]=='#DEBAB1'?'#6b3f35':t[1]}"><h3>${t[0]}</h3><p>${t[2]}</p><div class="chips">${t[3].map(x=>`<span class="chip">${x}</span>`).join('')}</div><span class="rule">${t[4]=='равны'?'Свойство: углы равны':'Свойство: '+t[4]}</span></div>`).join('')}</div>
+ <div class="slider"><span>Наклон секущей:</span><input type="range" min="25" max="140" step="5" value="${ang}" oninput="ang=+this.value;draw({},false);this.nextElementSibling.textContent=ang+'°'"><b style="min-width:48px">${ang}°</b></div>
+ <div class="ctl"><button class="next" onclick="mode(1)">Следующий раздел →</button></div>`;
+}
+function q1_(){
+ newAng();const tk=nextTask(1);const m=tk[0],n=tk[1],k=tk[2];
+ cur=k;const c={};c[m]='#CA6378';c[n]='#015B76';draw(c,false);
+ panel.innerHTML=`<div class="q">Углы ${m} (красный) и ${n} (синий) — это…</div><div class="opt opt3">${['cor','oneIn','oneOut','crossIn','crossOut'].map(x=>`<button onclick="a1('${x}',${m},${n})">${NAMES[x]}</button>`).join('')}</div><div id="fb"></div>${stat()}<div class="ctl"><button onclick="q1()">${total+1>=LIM[curMode]?"Результат":"Следующее"} →</button></div>`;
+}
+function a1(x,m,n){if(done)return;done=true;total++;const ok=x==cur;if(ok)score++;document.querySelectorAll('.opt button').forEach(b=>{if(b.textContent==NAMES[cur])b.style.background='#d4e5b8';else if(b.textContent==NAMES[x])b.style.background='#f3cdd4'});
+ const eq=(cur=='cor'||cur.startsWith('cross'))?`равны: ∠${m} = ∠${n}`:`в сумме 180°: ∠${m} + ∠${n} = 180°`;
+ fb(ok,ok?`Это ${NAMES[cur]} углы, они ${eq}.`:`Правильный ответ: ${NAMES[cur]} углы (${eq}).`);
+ document.querySelector('.score').outerHTML=stat();}
+function q2_(){
+ newAng();const tk=nextTask(2);cur={k:tk[2],fixed:tk[0],ans:tk[1]};sel=[];
+ // выбираем второй угол при фиксированном первом
+ const c={};c[cur.fixed]='#CA6378';draw(c,false);clickable=true;
+ onPick=n=>{if(done||n==cur.fixed)return;done=true;total++;const k=kindFix(Math.min(n,cur.fixed),Math.max(n,cur.fixed));
+  const ok=k==cur.k;if(ok)score++;const cc={};cc[cur.fixed]='#CA6378';cc[n]=ok?'#739842':'#a8324f';draw(cc,false);
+  fb(ok,ok?`∠${cur.fixed} и ∠${n} — ${NAMES[cur.k]}.`:`∠${cur.fixed} и ∠${n} — ${k?NAMES[k]:'не образуют названной пары'}. Нужная пара — с ∠${cur.ans}.`);
+  document.querySelector('.score').outerHTML=stat();};
+ panel.innerHTML=`<div class="q">Угол ${cur.fixed} выделен. Щёлкни на чертеже угол, который вместе с ним образует пару: <b>${NAMES[cur.k]}</b>.</div><div id="fb"></div>${stat()}<div class="ctl"><button onclick="q2()">${total+1>=LIM[curMode]?"Результат":"Следующее"} →</button></div>`;
+}
+function q3_(){
+ newAng();setVals();
+ const tk=nextTask(3);const m=tk[0],n=tk[1],k=tk[2];const ans=values[n];const c={};c[m]='#CA6378';c[n]='#015B76';
+ svg.innerHTML='';const sv=values;values={...sv};draw(c,false);
+ // показать значение угла m
+ const g=geom();txt(60,40,'∠'+m+' = '+sv[m]+'°','#CA6378',22);txt(60,70,'∠'+n+' = ?','#015B76',22);
+ cur={ans,m,n,k};
+ const opts=[...new Set([ans,180-ans,ans+10,(ans>30?ans-15:ans+20)])].filter(v=>v>0&&v<180).sort(()=>Math.random()-.5);
+ panel.innerHTML=`<div class="q">Прямые a ∥ b. ∠${m} = ${sv[m]}°. Углы ${m} и ${n} — ${NAMES[k]}. Найди ∠${n}.</div><div class="opt">${opts.map(o=>`<button onclick="a3(${o})">${o}°</button>`).join('')}</div><div id="fb"></div>${stat()}<div class="ctl"><button onclick="q3()">${total+1>=LIM[curMode]?"Результат":"Следующее"} →</button></div>`;
+}
+function a3(o){if(done)return;done=true;total++;const ok=o==cur.ans;if(ok)score++;document.querySelectorAll('.opt button').forEach(b=>{if(b.textContent==cur.ans+'°')b.style.background='#d4e5b8';else if(b.textContent==o+'°')b.style.background='#f3cdd4'});const eq=(cur.k=='cor'||cur.k.startsWith('cross'));
+ fb(ok,eq?`Эти углы равны, поэтому ∠${cur.n} = ${cur.ans}°.`:`Эти углы односторонние, их сумма 180°, поэтому ∠${cur.n} = 180° − ${180-cur.ans}° = ${cur.ans}°.`);
+ document.querySelector('.score').outerHTML=stat();}
+
+const mn=n=>n<0?'−'+(-n):''+n;
+function ex(a,b){return (a==1?'x':a+'x')+(b>0?' + '+b:' − '+(-b))}
+function worked(k){
+ const E=[null,
+ {ang:110,lab:{3:'3x+10°',5:'5x−30°'},col:{3:'#CA6378',5:'#015B76'}},
+ {ang:70,lab:{4:'2x+10°',5:'3x+20°'},col:{4:'#CA6378',5:'#015B76'}}][k];
+ ang=E.ang;lab=E.lab;setVals();draw(E.col,false);lab=null;
+ panel.innerHTML=`<p class="lead">Параллельность прямых позволяет составить <b>уравнение</b>: накрест лежащие и соответственные углы равны, а односторонние в сумме дают 180°. Алгоритм: определить вид пары, записать уравнение, решить, найти углы и проверить.</p>
+ <div class="ex" style="--c:#186447;${k==1?'background:#f9fbf5':''}"><h3>Задача 1. Углы равны</h3>
+ <div class="step"><b>Дано:</b> a ∥ b, c — секущая, ∠3 = (3x + 10)°, ∠5 = (5x − 30)°. Найти x и ∠3.</div>
+ <div class="step"><b>1. Вид пары.</b> Углы 3 и 5 лежат внутри, по разные стороны от секущей, значит, они накрест лежащие внутренние.</div>
+ <div class="step"><b>2. Уравнение.</b> При a ∥ b такие углы равны: <span class="eqn">3x + 10 = 5x − 30</span></div>
+ <div class="step"><b>3. Решение.</b> Переносим слагаемые: 10 + 30 = 5x − 3x, откуда 40 = 2x и <span class="eqn">x = 20</span></div>
+ <div class="step"><b>4. Углы.</b> ∠3 = 3·20 + 10 = 70°. Проверка: ∠5 = 5·20 − 30 = 70° ✔</div>
+ <div class="step"><b>Ответ:</b> x = 20, ∠3 = ∠5 = 70°.</div>
+ <div class="ctl"><button onclick="worked(1)">Показать на чертеже</button></div></div>
+ <div class="ex" style="--c:#CA6378;${k==2?'background:#fdf7f8':''}"><h3>Задача 2. Сумма углов 180°</h3>
+ <div class="step"><b>Дано:</b> a ∥ b, c — секущая, ∠4 = (2x + 10)°, ∠5 = (3x + 20)°. Найти x, ∠4 и ∠5.</div>
+ <div class="step"><b>1. Вид пары.</b> Углы 4 и 5 лежат внутри, по одну сторону от секущей, значит, они односторонние внутренние.</div>
+ <div class="step"><b>2. Уравнение.</b> При a ∥ b их сумма равна 180°: <span class="eqn">(2x + 10) + (3x + 20) = 180</span></div>
+ <div class="step"><b>3. Решение.</b> Приводим подобные: 5x + 30 = 180, затем 5x = 150 и <span class="eqn">x = 30</span></div>
+ <div class="step"><b>4. Углы.</b> ∠4 = 2·30 + 10 = 70°, ∠5 = 3·30 + 20 = 110°. Проверка: 70° + 110° = 180° ✔</div>
+ <div class="step"><b>Ответ:</b> x = 30, ∠4 = 70°, ∠5 = 110°.</div>
+ <div class="ctl"><button onclick="worked(2)">Показать на чертеже</button></div></div>
+ <div class="ctl"><button class="next" onclick="mode(5)">Следующий раздел →</button></div>`;
+}
+const ST1=['kind','prop','x','both'];
+const LV=[{k:'cor',t:'eq',a:[1,2],steps:ST1},{k:'oneIn',t:'sum',a:[2,3],steps:ST1},{k:'crossIn',t:'eq',a:[3,5],steps:['x','both']},{k:'crossOut',t:'eq',a:[4,7],steps:['x','both']},{k:'oneOut',t:'sum',a:[4,6],steps:['one']}];
+const R5=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function gen5(L){
+ for(let it=0;it<500;it++){
+  const x=R5(8,30),v1=R5(40,140),[a1,a2]=L.a;
+  const b1=v1-a1*x,v2=L.t=='eq'?v1:180-v1,b2=v2-a2*x;
+  if(!b1||!b2||Math.abs(b1)>70||Math.abs(b2)>70||v1==90)continue;
+  const ps=[];for(let p=1;p<=8;p++)for(let q=1;q<=8;q++)if(p!=q&&kindFix(p,q)==L.k)ps.push([p,q]);
+  const [m,n]=rnd(ps);
+  const a=[2,4,6,8].includes(m)?v1:180-v1;ang=a;setVals();
+  if(values[m]!=v1||values[n]!=v2)continue;
+  return {x,m,n,a1,b1,a2,b2,v1,v2,k:L.k,t:L.t};
+ }
+}
+
+function q5_(){
+ done=false;const L=LV[total];cur=gen5(L);const c=cur;
+ c.lv=total+1;c.steps=L.steps;c.si=0;c.ok=true;c.log=[];c.tgt=Math.random()<.5?c.m:c.n;
+ lab={};lab[c.m]=ex(c.a1,c.b1).replace(/ /g,'')+'°';lab[c.n]=ex(c.a2,c.b2).replace(/ /g,'')+'°';
+ const cc={};cc[c.m]='#CA6378';cc[c.n]='#015B76';draw(cc,false);lab=null;
+ r5();
+}
+const TTL={kind:'Вид углов',prop:'Их свойство',x:'Найдите x',both:'Найдите оба угла',one:'Найдите значение угла'};
+function r5(){
+ const c=cur,st=c.steps[c.si];
+ let h=`<div class="q"><span class="lvl">Уровень ${c.lv} из 5</span>Прямые a ∥ b. ∠${c.m} = (${ex(c.a1,c.b1)})°, ∠${c.n} = (${ex(c.a2,c.b2)})°.</div>`;
+ h+=c.log.map(l=>`<div class="step">${l}</div>`).join('');
+ if(st){
+  const n=c.si+1;let w='';
+  if(st=='kind')w=`<div class="opt">${KEYS.map(k=>`<button onclick="s5('${k}')">${NAMES[k]}</button>`).join('')}</div>`;
+  else if(st=='prop')w=`<div class="opt"><button onclick="s5('eq')">Углы равны</button><button onclick="s5('sum')">Сумма углов равна 180°</button></div>`;
+  else if(st=='x')w=`<div class="ans"><input id="in1" type="number" placeholder="x = ?" onkeydown="if(event.key=='Enter')s5()"><button onclick="s5()">Проверить</button></div>`;
+  else if(st=='both')w=`<div class="ans">∠${c.m} = <input id="in1" type="number"> ∠${c.n} = <input id="in2" type="number" onkeydown="if(event.key=='Enter')s5()"><button onclick="s5()">Проверить</button></div>`;
+  else w=`<div class="ans">∠${c.tgt} = <input id="in1" type="number" placeholder="?" onkeydown="if(event.key=='Enter')s5()"><button onclick="s5()">Проверить</button></div>`;
+  h+=`<div class="q"><b>Шаг ${n} из ${c.steps.length}. ${st=='one'?'Найдите ∠'+c.tgt:TTL[st]}</b></div>${w}`;
+ }else{
+  let sol;
+  if(c.t=='eq')sol=`Углы ${NAMES[c.k]} равны: ${ex(c.a1,c.b1)} = ${ex(c.a2,c.b2)}. Отсюда ${c.a2-c.a1}x = ${c.b1-c.b2}, x = ${c.x}. ∠${c.m} = ∠${c.n} = ${c.v1}°.`;
+  else sol=`Углы ${NAMES[c.k]} в сумме дают 180°: (${ex(c.a1,c.b1)}) + (${ex(c.a2,c.b2)}) = 180. Отсюда ${c.a1+c.a2}x = ${180-c.b1-c.b2}, x = ${c.x}. ∠${c.m} = ${c.v1}°, ∠${c.n} = ${c.v2}°.`;
+  h+=`<div class="q ${c.ok?'ok':'bad'}">${c.ok?'✔ Задача решена верно!':'✘ В задаче были ошибки.'}</div><div class="step"><b>Решение.</b> ${sol}</div>${stat()}<div class="ctl"><button onclick="q5()">${total>=LIM[curMode]?'Результат':'Следующее'} →</button></div>`;
+ }
+ panel.innerHTML=h;
+}
+function s5(v){
+ const c=cur,st=c.steps[c.si];let ok,given,right;
+ const g1=document.getElementById('in1'),g2=document.getElementById('in2');
+ const val=e=>e&&e.value!==''?+e.value:null;
+ if(st=='kind'){ok=v==c.k;given=NAMES[v];right=NAMES[c.k]}
+ else if(st=='prop'){ok=v==c.t;given=v=='eq'?'углы равны':'сумма 180°';right=c.t=='eq'?'углы равны':'сумма 180°'}
+ else if(st=='x'){const u=val(g1);if(u===null)return;ok=u===c.x;given='x = '+u;right='x = '+c.x}
+ else if(st=='both'){const u=val(g1),w=val(g2);if(u===null||w===null)return;ok=u===c.v1&&w===c.v2;given=`∠${c.m} = ${u}°, ∠${c.n} = ${w}°`;right=`∠${c.m} = ${c.v1}°, ∠${c.n} = ${c.v2}°`}
+ else{const u=val(g1);if(u===null)return;const r=c.tgt==c.m?c.v1:c.v2;ok=u===r;given=`∠${c.tgt} = ${u}°`;right=`∠${c.tgt} = ${r}°`}
+ if(!ok)c.ok=false;
+ const t=st=='one'?'Найдите ∠'+c.tgt:TTL[st];
+ c.log.push(`<b>${t}:</b> ${given} ${ok?'<span class="ok">✔</span>':'<span class="bad">✘ правильно: '+right+'</span>'}`);
+ c.si++;
+ if(c.si>=c.steps.length){done=true;total++;if(c.ok)score++}
+ r5();
+}
+
+setVals();theory();updateTabs();
+</script></body></html>
